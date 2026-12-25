@@ -22,6 +22,12 @@ const COMPONENTS = {
         }" />
         <field id="items" type="array" value="[1, 'two', true, invalid, 0x20, { k: 'v' }, [3, 4]]" />
         <field id="sentinel" type="assocarray" value="{ _node_: 'plain', _component_: 'keep' }" />
+        <field id="casing" type="assocarray" value="{
+            UnquotedKey: 1,
+            'SingleQuoted': 2,
+            &quot;DoubleQuoted&quot;: 3,
+            NestedAA: { InnerUnquoted: true, 'InnerQuoted': false }
+        }" />
     </interface>
 </component>`,
 };
@@ -81,6 +87,26 @@ describe("XML assocarray and array field default literals", () => {
         expect(sentinel).toBeInstanceOf(RoAssociativeArray);
         expect(sentinel.get(new BrsString("_node_")).getValue()).toBe("plain");
         expect(sentinel.get(new BrsString("_component_")).getValue()).toBe("keep");
+    });
+
+    test("lowercases unquoted keys and preserves quoted keys in XML assocarray defaults", () => {
+        const node = createNode("DefaultsComponent", interpreter);
+        const casing = node.getValue("casing");
+
+        expect(casing).toBeInstanceOf(RoAssociativeArray);
+        expect(node.getValueJS("casing")).toEqual({
+            unquotedkey: 1,
+            SingleQuoted: 2,
+            DoubleQuoted: 3,
+            nestedaa: { innerunquoted: true, InnerQuoted: false },
+        });
+        expect(Object.keys(node.getValueJS("casing")).sort()).toEqual([
+            "DoubleQuoted",
+            "SingleQuoted",
+            "nestedaa",
+            "unquotedkey",
+        ]);
+        expect(Object.keys(node.getValueJS("casing").nestedaa).sort()).toEqual(["InnerQuoted", "innerunquoted"]);
     });
 
     test.each([

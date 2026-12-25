@@ -1477,7 +1477,7 @@ class FieldLiteralParser {
             return undefined;
         }
         this.pos += match[0].length;
-        return match[0];
+        return match[0].toLowerCase();
     }
 
     private parseString(): string | undefined {
