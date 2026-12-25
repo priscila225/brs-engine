@@ -50,10 +50,7 @@ describe("MaskGroup maskSize scaling across display modes", () => {
         sgRoot.setFocused();
     });
 
-    /**
-     * Renders a full-scene white Rectangle inside a MaskGroup for the given scene resolution and
-     * display mode, returning the target RoBitmap for pixel-alpha assertions.
-     */
+    /** Renders a full-scene white Rectangle inside a MaskGroup and returns its RoBitmap. */
     function renderMaskedScene({ sceneResolution, displayMode, maskSize, maskOffset = [0, 0] }) {
         BrsDevice.deviceInfo.displayMode = displayMode;
 

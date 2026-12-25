@@ -105,10 +105,7 @@ export class MaskGroup extends Group {
         }
     }
 
-    /**
-     * Returns the ratio between the scene's UI coordinate space and the physical display mode.
-     * Explicit maskSize values scale by this factor when scene resolution differs from display mode.
-     */
+    /** Ratio from physical display pixels to the scene UI coordinate space. */
     private getMaskSizeScale(sceneW: number, sceneH: number): [number, number] {
         let displayW = 1280;
         let displayH = 720;
